@@ -105,6 +105,56 @@ describe("Tokenizer", () => {
         });
     });
 
+    describe("should treat slot as RCDATA", () => {
+        it("decodes entities but keeps a literal less-than sign", () => {
+            expect(tokenize("<slot>a&amp;b<c</slot>")).toMatchSnapshot();
+        });
+        it("keeps a literal less-than sign from a numeric entity", () => {
+            expect(tokenize("<slot>&#60;x</slot>")).toMatchSnapshot();
+        });
+        it("keeps an unknown end tag inside the slot body", () => {
+            expect(tokenize("<slot>keep </slo> inside</slot>")).toMatchSnapshot();
+        });
+        it("keeps raw-text characters in a following script tag", () => {
+            expect(
+                tokenize("<slot>a&amp;b<c</slot><script>a&amp;b</script>"),
+            ).toMatchSnapshot();
+        });
+        it.each([
+            ["two characters", 2],
+            ["four characters", 4],
+        ])("produces the same events when written %s at a time", (_, step) => {
+            const data = "<slot>a&amp;b<c</slot><script>a&amp;b</script>";
+            // Writes emit text in chunks, so merge adjacent `ontext` ranges.
+            const normalize = (events: unknown[][]) => {
+                const merged: unknown[][] = [];
+                for (const event of events) {
+                    const last = merged.at(-1);
+                    if (
+                        event[0] === "ontext" &&
+                        last?.[0] === "ontext" &&
+                        last[2] === event[1]
+                    ) {
+                        last[2] = event[2];
+                    } else {
+                        merged.push([...event]);
+                    }
+                }
+                return merged;
+            };
+            expect(
+                normalize(
+                    tokenize((tokenizer) => {
+                        for (let index = 0; index < data.length; index += step) {
+                            tokenizer.write(data.slice(index, index + step));
+                        }
+                        tokenizer.end();
+                    }),
+                ),
+            ).toEqual(normalize(tokenize(data)));
+        });
+    });
+
     describe("should treat html inside raw-text tags as text", () => {
         it("for div inside iframe tag", () => {
             expect(

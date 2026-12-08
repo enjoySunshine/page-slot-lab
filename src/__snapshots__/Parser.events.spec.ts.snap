@@ -5457,6 +5457,73 @@ exports[`Events > open-implies-close case of (non-br) void close tag in non-XML 
 ]
 `;
 
+exports[`Events > options inside select decode entities 1`] = `
+[
+  {
+    "$event": "opentagname",
+    "data": [
+      "select",
+    ],
+    "endIndex": 7,
+    "startIndex": 0,
+  },
+  {
+    "$event": "opentag",
+    "data": [
+      "select",
+      {},
+      false,
+    ],
+    "endIndex": 7,
+    "startIndex": 0,
+  },
+  {
+    "$event": "opentagname",
+    "data": [
+      "option",
+    ],
+    "endIndex": 15,
+    "startIndex": 8,
+  },
+  {
+    "$event": "opentag",
+    "data": [
+      "option",
+      {},
+      false,
+    ],
+    "endIndex": 15,
+    "startIndex": 8,
+  },
+  {
+    "$event": "text",
+    "data": [
+      "a&b",
+    ],
+    "endIndex": 22,
+    "startIndex": 16,
+  },
+  {
+    "$event": "closetag",
+    "data": [
+      "option",
+      false,
+    ],
+    "endIndex": 31,
+    "startIndex": 23,
+  },
+  {
+    "$event": "closetag",
+    "data": [
+      "select",
+      false,
+    ],
+    "endIndex": 40,
+    "startIndex": 32,
+  },
+]
+`;
+
 exports[`Events > plaintext 1`] = `
 [
   {
@@ -5549,6 +5616,241 @@ exports[`Events > simple 1`] = `
 ]
 `;
 
+exports[`Events > slot RCDATA does not affect a following script 1`] = `
+[
+  {
+    "$event": "opentagname",
+    "data": [
+      "slot",
+    ],
+    "endIndex": 5,
+    "startIndex": 0,
+  },
+  {
+    "$event": "opentag",
+    "data": [
+      "slot",
+      {},
+      false,
+    ],
+    "endIndex": 5,
+    "startIndex": 0,
+  },
+  {
+    "$event": "text",
+    "data": [
+      "a&b<c",
+    ],
+    "endIndex": 14,
+    "startIndex": 6,
+  },
+  {
+    "$event": "closetag",
+    "data": [
+      "slot",
+      false,
+    ],
+    "endIndex": 21,
+    "startIndex": 15,
+  },
+  {
+    "$event": "opentagname",
+    "data": [
+      "script",
+    ],
+    "endIndex": 29,
+    "startIndex": 22,
+  },
+  {
+    "$event": "opentag",
+    "data": [
+      "script",
+      {},
+      false,
+    ],
+    "endIndex": 29,
+    "startIndex": 22,
+  },
+  {
+    "$event": "text",
+    "data": [
+      "a&amp;b",
+    ],
+    "endIndex": 36,
+    "startIndex": 30,
+  },
+  {
+    "$event": "closetag",
+    "data": [
+      "script",
+      false,
+    ],
+    "endIndex": 45,
+    "startIndex": 37,
+  },
+]
+`;
+
+exports[`Events > slot is RCDATA 1`] = `
+[
+  {
+    "$event": "opentagname",
+    "data": [
+      "slot",
+    ],
+    "endIndex": 5,
+    "startIndex": 0,
+  },
+  {
+    "$event": "opentag",
+    "data": [
+      "slot",
+      {},
+      false,
+    ],
+    "endIndex": 5,
+    "startIndex": 0,
+  },
+  {
+    "$event": "text",
+    "data": [
+      "a&b<c",
+    ],
+    "endIndex": 14,
+    "startIndex": 6,
+  },
+  {
+    "$event": "closetag",
+    "data": [
+      "slot",
+      false,
+    ],
+    "endIndex": 21,
+    "startIndex": 15,
+  },
+]
+`;
+
+exports[`Events > slot keeps a literal less-than sign from a numeric entity 1`] = `
+[
+  {
+    "$event": "opentagname",
+    "data": [
+      "slot",
+    ],
+    "endIndex": 5,
+    "startIndex": 0,
+  },
+  {
+    "$event": "opentag",
+    "data": [
+      "slot",
+      {},
+      false,
+    ],
+    "endIndex": 5,
+    "startIndex": 0,
+  },
+  {
+    "$event": "text",
+    "data": [
+      "<x",
+    ],
+    "endIndex": 11,
+    "startIndex": 6,
+  },
+  {
+    "$event": "closetag",
+    "data": [
+      "slot",
+      false,
+    ],
+    "endIndex": 18,
+    "startIndex": 12,
+  },
+]
+`;
+
+exports[`Events > slot keeps an unknown end tag in its body 1`] = `
+[
+  {
+    "$event": "opentagname",
+    "data": [
+      "slot",
+    ],
+    "endIndex": 5,
+    "startIndex": 0,
+  },
+  {
+    "$event": "opentag",
+    "data": [
+      "slot",
+      {},
+      false,
+    ],
+    "endIndex": 5,
+    "startIndex": 0,
+  },
+  {
+    "$event": "text",
+    "data": [
+      "keep </slo> inside",
+    ],
+    "endIndex": 23,
+    "startIndex": 6,
+  },
+  {
+    "$event": "closetag",
+    "data": [
+      "slot",
+      false,
+    ],
+    "endIndex": 30,
+    "startIndex": 24,
+  },
+]
+`;
+
+exports[`Events > style keeps entities as source text 1`] = `
+[
+  {
+    "$event": "opentagname",
+    "data": [
+      "style",
+    ],
+    "endIndex": 6,
+    "startIndex": 0,
+  },
+  {
+    "$event": "opentag",
+    "data": [
+      "style",
+      {},
+      false,
+    ],
+    "endIndex": 6,
+    "startIndex": 0,
+  },
+  {
+    "$event": "text",
+    "data": [
+      "a&amp;b",
+    ],
+    "endIndex": 13,
+    "startIndex": 7,
+  },
+  {
+    "$event": "closetag",
+    "data": [
+      "style",
+      false,
+    ],
+    "endIndex": 21,
+    "startIndex": 14,
+  },
+]
+`;
+
 exports[`Events > tag names are not ASCII alpha 1`] = `
 [
   {
@@ -5572,6 +5874,46 @@ exports[`Events > tag names are not ASCII alpha 1`] = `
     "data": [],
     "endIndex": 12,
     "startIndex": 8,
+  },
+]
+`;
+
+exports[`Events > title is RCDATA 1`] = `
+[
+  {
+    "$event": "opentagname",
+    "data": [
+      "title",
+    ],
+    "endIndex": 6,
+    "startIndex": 0,
+  },
+  {
+    "$event": "opentag",
+    "data": [
+      "title",
+      {},
+      false,
+    ],
+    "endIndex": 6,
+    "startIndex": 0,
+  },
+  {
+    "$event": "text",
+    "data": [
+      "a<b",
+    ],
+    "endIndex": 9,
+    "startIndex": 7,
+  },
+  {
+    "$event": "closetag",
+    "data": [
+      "title",
+      false,
+    ],
+    "endIndex": 17,
+    "startIndex": 10,
   },
 ]
 `;

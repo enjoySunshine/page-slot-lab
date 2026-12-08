@@ -113,6 +113,7 @@ const Sequences = {
         0x3c, 0x2f, 0x70, 0x6c, 0x61, 0x69, 0x6e, 0x74, 0x65, 0x78, 0x74,
     ]), // `</plaintext`
     ScriptEnd: new Uint8Array([0x3c, 0x2f, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74]), // `</script`
+    SlotEnd: new Uint8Array([0x3c, 0x2f, 0x73, 0x6c, 0x6f, 0x74]), // `</slot`
     StyleEnd: new Uint8Array([0x3c, 0x2f, 0x73, 0x74, 0x79, 0x6c, 0x65]), // `</style`
     TitleEnd: new Uint8Array([0x3c, 0x2f, 0x74, 0x69, 0x74, 0x6c, 0x65]), // `</title`
     TextareaEnd: new Uint8Array([
@@ -235,6 +236,12 @@ export default class Tokenizer {
                 if (this.currentSequence === Sequences.ScriptEnd &&
                     lower === Sequences.StyleEnd[3]) {
                     this.currentSequence = Sequences.StyleEnd;
+                    this.sequenceIndex = 4;
+                    return;
+                }
+                if (this.currentSequence === Sequences.ScriptEnd &&
+                    lower === Sequences.SlotEnd[3]) {
+                    this.currentSequence = Sequences.SlotEnd;
                     this.sequenceIndex = 4;
                     return;
                 }
@@ -425,7 +432,8 @@ export default class Tokenizer {
         }
         else if (this.sequenceIndex === 0) {
             if (this.currentSequence === Sequences.TitleEnd ||
-                this.currentSequence === Sequences.TextareaEnd) {
+                this.currentSequence === Sequences.TextareaEnd ||
+                this.currentSequence === Sequences.SlotEnd) {
                 // RCDATA tags have to parse entities while still looking for their end tag.
                 if (this.decodeEntities && c === CharCodes.Amp) {
                     this.startEntity();

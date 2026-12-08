@@ -1348,6 +1348,158 @@ exports[`Tokenizer > should treat html inside special tags as text > for div ins
 ]
 `;
 
+exports[`Tokenizer > should treat slot as RCDATA > decodes entities but keeps a literal less-than sign 1`] = `
+[
+  [
+    "onopentagname",
+    1,
+    5,
+  ],
+  [
+    "onopentagend",
+    5,
+  ],
+  [
+    "ontext",
+    6,
+    7,
+  ],
+  [
+    "ontextentity",
+    38,
+    12,
+  ],
+  [
+    "ontext",
+    12,
+    15,
+  ],
+  [
+    "onclosetag",
+    17,
+    21,
+  ],
+  [
+    "onend",
+  ],
+]
+`;
+
+exports[`Tokenizer > should treat slot as RCDATA > keeps a literal less-than sign from a numeric entity 1`] = `
+[
+  [
+    "onopentagname",
+    1,
+    5,
+  ],
+  [
+    "onopentagend",
+    5,
+  ],
+  [
+    "ontextentity",
+    60,
+    11,
+  ],
+  [
+    "ontext",
+    11,
+    12,
+  ],
+  [
+    "onclosetag",
+    14,
+    18,
+  ],
+  [
+    "onend",
+  ],
+]
+`;
+
+exports[`Tokenizer > should treat slot as RCDATA > keeps an unknown end tag inside the slot body 1`] = `
+[
+  [
+    "onopentagname",
+    1,
+    5,
+  ],
+  [
+    "onopentagend",
+    5,
+  ],
+  [
+    "ontext",
+    6,
+    24,
+  ],
+  [
+    "onclosetag",
+    26,
+    30,
+  ],
+  [
+    "onend",
+  ],
+]
+`;
+
+exports[`Tokenizer > should treat slot as RCDATA > keeps raw-text characters in a following script tag 1`] = `
+[
+  [
+    "onopentagname",
+    1,
+    5,
+  ],
+  [
+    "onopentagend",
+    5,
+  ],
+  [
+    "ontext",
+    6,
+    7,
+  ],
+  [
+    "ontextentity",
+    38,
+    12,
+  ],
+  [
+    "ontext",
+    12,
+    15,
+  ],
+  [
+    "onclosetag",
+    17,
+    21,
+  ],
+  [
+    "onopentagname",
+    23,
+    29,
+  ],
+  [
+    "onopentagend",
+    29,
+  ],
+  [
+    "ontext",
+    30,
+    37,
+  ],
+  [
+    "onclosetag",
+    39,
+    45,
+  ],
+  [
+    "onend",
+  ],
+]
+`;
+
 exports[`Tokenizer > should trim unfinished HTML comment closes at EOF for <!-- 1`] = `
 [
   [

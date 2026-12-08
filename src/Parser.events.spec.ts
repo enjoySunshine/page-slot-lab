@@ -205,6 +205,25 @@ describe("Events", () => {
 
     it("Doctype without whitespace", () => runTest("<!DOCTYPEhtml>"));
 
+    it("title is RCDATA", () => runTest("<title>a<b</title>"));
+
+    it("slot is RCDATA", () => runTest("<slot>a&amp;b<c</slot>"));
+
+    it("slot keeps a literal less-than sign from a numeric entity", () =>
+        runTest("<slot>&#60;x</slot>"));
+
+    it("slot keeps an unknown end tag in its body", () =>
+        runTest("<slot>keep </slo> inside</slot>"));
+
+    it("slot RCDATA does not affect a following script", () =>
+        runTest("<slot>a&amp;b<c</slot><script>a&amp;b</script>"));
+
+    it("style keeps entities as source text", () =>
+        runTest("<style>a&amp;b</style>"));
+
+    it("options inside select decode entities", () =>
+        runTest("<select><option>a&amp;b</option></select>"));
+
     it("Foreign CDATA in SVG", () => runTest("<svg><![CDATA[a<b]]></svg>"));
 
     it("Foreign CDATA in MathML", () =>
